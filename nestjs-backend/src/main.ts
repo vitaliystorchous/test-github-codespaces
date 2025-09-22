@@ -5,6 +5,10 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  app.enableCors({
+    origin: "*",
+  })
+
   const options = new DocumentBuilder()
     .setTitle('NestJS example')
     .setDescription('The NestJS API description')
